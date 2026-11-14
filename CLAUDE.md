@@ -23,7 +23,6 @@ The site is deployed by pushing the `docs/` directory to the `master` branch —
 - `blog/index.qmd` — Blog listing page
 - `blog/posts/<post-name>/index.qmd` — Individual posts (~60+ posts)
 - `research/index.qmd` — Publications page (Python executable, reads `research/papers.yml`)
-- `cv/index.qmd` — CV page
 
 ### Key Config
 - `_quarto.yml` — Site-level config: output dir, navbar, theme

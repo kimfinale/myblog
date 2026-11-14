@@ -11,10 +11,6 @@
       listing.append(pagination);
     }
   });
-  const footer = document.querySelector(".post-footer");
-  const content = document.querySelector("main.content");
-  if (footer && content) content.append(footer);
-  const title = document.querySelector("#title-block-header h1")?.textContent.trim() || document.title;
   // Give long article titles the full width, including on phones.
   const codeButton = document.querySelector("#quarto-code-tools-menu");
   const codeMenu = codeButton?.nextElementSibling;
@@ -36,12 +32,6 @@
   };
   document.querySelector("#quarto-show-all-code")?.addEventListener("click", () => toggleCode(true));
   document.querySelector("#quarto-hide-all-code")?.addEventListener("click", () => toggleCode(false));
-  document.querySelectorAll("[data-post-contact]").forEach(link => {
-    const url = new URL(window.location.href);
-    url.search = "";
-    url.hash = "";
-    link.href = `mailto:kimfinale@gmail.com?subject=${encodeURIComponent(`About your post: ${title}`)}&body=${encodeURIComponent(`I was reading ${url.href}\n\n`)}`;
-  });
   // Native margin contents collapse on small screens. Offer the same links in-flow.
   const toc = document.querySelector("#TOC");
   const articleHeader = document.querySelector("#title-block-header");
