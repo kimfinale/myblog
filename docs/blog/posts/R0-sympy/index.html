@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-802ed71b1f2fa2753fd04a8e93ae97e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-953e13259b406e3222ebc3917f29fddf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-802ed71b1f2fa2753fd04a8e93ae97e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-8db45f8ebac49db988cc8fbbd031b745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-f7457c387bd3ea4c25919c43694cc813.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-8db45f8ebac49db988cc8fbbd031b745.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -142,9 +142,22 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../../../html/site-utilities.css">
+<meta property="og:title" content="Basic reproduction number using SymPy – Disease modeling for public health">
+<meta property="og:description" content="Infectious disease modeling, statistical inference, and public health. Research and working notes by Jong-Hoon Kim.">
+<meta property="og:image" content="https://www.jonghoonk.com/blog/posts/R0-sympy/SimPy_logo.svg.png">
+<meta property="og:site_name" content="Disease modeling for public health">
+<meta property="og:image:height" content="115">
+<meta property="og:image:width" content="300">
+<meta name="twitter:title" content="Basic reproduction number using SymPy – Disease modeling for public health">
+<meta name="twitter:description" content="Infectious disease modeling, statistical inference, and public health. Research and working notes by Jong-Hoon Kim.">
+<meta name="twitter:image" content="https://www.jonghoonk.com/blog/posts/R0-sympy/SimPy_logo.svg.png">
+<meta name="twitter:image-height" content="115">
+<meta name="twitter:image-width" content="300">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,18 +348,26 @@ window.Quarto = {
     <a class="nav-link" href="../../../research/index.html"> 
 <span class="menu-text">Publications</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv/index.html"> 
+<span class="menu-text">Profile</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#contact"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/kimfinale"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/kimfinale"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/in/jong-hoon-kim-6447325/"> <i class="bi bi-linkedin" role="img">
+    <a class="nav-link" href="https://www.linkedin.com/in/jong-hoon-kim-6447325/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://twitter.com/tarzanthoreau"> <i class="bi bi-twitter" role="img">
+    <a class="nav-link" href="https://twitter.com/tarzanthoreau"> <i class="bi bi-twitter" role="img" aria-label="Twitter">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -362,14 +383,24 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#기초감염재생산지수와-sir-모형" id="toc-기초감염재생산지수와-sir-모형" class="nav-link active" data-scroll-target="#기초감염재생산지수와-sir-모형">기초감염재생산지수와 SIR 모형</a></li>
+  <li><a href="#차세대-행렬과-sympy-구현" id="toc-차세대-행렬과-sympy-구현" class="nav-link" data-scroll-target="#차세대-행렬과-sympy-구현">차세대 행렬과 SymPy 구현</a></li>
+  <li><a href="#직접간접-전파-모형에-적용" id="toc-직접간접-전파-모형에-적용" class="nav-link" data-scroll-target="#직접간접-전파-모형에-적용">직접·간접 전파 모형에 적용</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Basic reproduction number using SymPy</h1>
+<div class="quarto-title-block"><div><h1 class="title">Basic reproduction number using SymPy</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li></ul></div></div>
   <div class="quarto-categories">
     <div class="quarto-category">Basic reproduction number</div>
     <div class="quarto-category">SymPy</div>
@@ -390,7 +421,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 11, 2023</p>
+      <p class="date">11 Aug 2023</p>
     </div>
   </div>
   
@@ -402,6 +433,8 @@ window.Quarto = {
 </header>
 
 
+<section id="기초감염재생산지수와-sir-모형" class="level2">
+<h2 class="anchored" data-anchor-id="기초감염재생산지수와-sir-모형">기초감염재생산지수와 SIR 모형</h2>
 <p>감염병의 전파를 이해하는 데 있어 가장 기본적인 개념이 <a href="https://jonghoonkim.ghost.io/ghost/#/editor/post/63aae251d7d6b5003d2967d1">재감염지수</a>, 특히 기초재감염지수 (<span class="math inline">\(\mathcal{R}_0\)</span>) 이다. 재감염지수는 한 명의 감염자로부터 생산되는 평균 후속 감염자의 수를 일컫는데 기초재감염지수는 코로나19의 경우 처럼 인구 집단에 면역력을 가진 사람이 없어 모든 사람이 감염될 수 있는 상태하 에서의 재감염지수를 말한다. 기초 재감염 지수는 다음과 같은 수식으로 표현할 수 있다.</p>
 <p><span class="math display">\[ \mathcal{R}_0 = \beta c D \]</span></p>
 <p><span class="math inline">\(\beta\)</span> 는 한 명의 감염자가 타인을 접촉할 때 상대방을 감염시킬 수 있는 확률, <span class="math inline">\(c\)</span> 는 단위 시간 당 접촉이 일어나는 횟수, <span class="math inline">\(D\)</span> 는 감염 상태가 지속되는 시간을 나타낸다. <span class="math inline">\(\beta\)</span> 만으로 <span class="math inline">\(\beta c\)</span> 를 대신해 사용하는 경우도 흔하다. 그 경우 <span class="math inline">\(\beta\)</span> 는 단위 시간 당 후속 감염자의 수로 표현할 수 있을 것 같다. 미분방정식에 기반한 감염병 모형의 경우는 <span class="math inline">\(\mathcal{R}_0\)</span>를 어떻게 계산할까? 아래와 같이 SIR 모형을 정의해 보자.</p>
@@ -411,9 +444,14 @@ window.Quarto = {
 \mathrm{d}R/\mathrm{d}t &amp;= \gamma I
 \end{align}\]</span>
 <p>위의 정의에서 사용되었던 개념을 적용한다면 <span class="math inline">\(\mathcal{R}_0 = \beta/\gamma\)</span> 라고 할 수 있다. 이는 <span class="math inline">\(\mathcal{R}_0\)</span>가 감염병이 집단 내에서 유행을 일으킬 수 있는 역치조건임을 이용해도 동일한 결론에 이를 수 있다. (i.e., <span class="math inline">\(\mathrm{d}I/\mathrm{d}t&gt;0\)</span>)</p>
+</section>
+<section id="차세대-행렬과-sympy-구현" class="level2">
+<h2 class="anchored" data-anchor-id="차세대-행렬과-sympy-구현">차세대 행렬과 SymPy 구현</h2>
 <p>위와는 달리 <a href="https://link.springer.com/article/10.1007/BF00178324">Diekmann <em>et al.</em></a> 에 의해서 도입된 next generation 방법으로 좀 더 다양한 상황 하에서 <span class="math inline">\(\mathcal{R}_0\)</span>를 구할 수 있다. 이 방법에서는 <span class="math inline">\(\mathcal{R}_0\)</span>가 next generation operator의 spectral radius 가 된다. 위 논문 보다는 <a href="https://www.sciencedirect.com/science/article/pii/S0025556402001086">van den Driessche <em>et al.</em></a> 가 좀 더 이해하기 쉬운 것 같아 이 방법을 기준으로 살펴보겠다. 그리고 그 계산을 python의 SymPy 라이브러리를 이용해서 구현을 해보겠다. 먼저 간단한 우선 ( SEIR ) 모형의 경우부터 살펴보자.</p>
 <p>Next generation operator <span class="math inline">\(G\)</span> 은 전파를 통해서 생산되는 새로운 감염이 발생하는 속도를 나타내는 행렬 <span class="math inline">\(F\)</span>와 감염이 다른 상태로 변화되는 속도 (V)로 구성되며 다음과 같은 관계를 갖는다. <span class="math inline">\(G=FV^{-1}\)</span>. 그리고 <span class="math inline">\(R_0\)</span>는 <span class="math inline">\(G\)</span>의 <a href="https://en.wikipedia.org/wiki/Spectral_radius">spectral radius</a>가 된다. 아래 파이썬 구현에서는 <span class="math inline">\(\beta, \gamma\)</span> 를 b, g로 나타내었다.</p>
 <div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b, k, g, <span class="op">=</span> symbols(<span class="st">'b k g'</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> Matrix([[<span class="dv">0</span>, b],[<span class="dv">0</span>, <span class="dv">0</span>]])</span>
@@ -423,12 +461,16 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>init_printing(use_unicode<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>lst <span class="op">=</span> <span class="bu">list</span>(eigval.keys())</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>lst[<span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>b
 ─
 g</code></pre>
 </div>
 </div>
+</section>
+<section id="직접간접-전파-모형에-적용" class="level2">
+<h2 class="anchored" data-anchor-id="직접간접-전파-모형에-적용">직접·간접 전파 모형에 적용</h2>
 <p>위에서 언급한 SEIR 모형의 경우는 너무 간단하니 그 보다 조금 더 복잡한 그 예로 다음 연구를 살펴보자. <a href="https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0002642">Pitzer <em>et al</em>.</a>의 연구인데 사용된 감염병 모형은 사람 간 직접 전파와 물을 통한 간접 전파 두 가지의 전파 메케니즘을 구현 하였고 (<span class="math inline">\(\lambda_p\)</span> 와 <span class="math inline">\(\lambda_w\)</span>) 최초 감염 <span class="math inline">\(S_1 \rightarrow I_1\)</span> 과 중복 감염<span class="math inline">\(R \rightarrow S_2 \rightarrow I_2\)</span> 을 다르게 취급하였다. 부록 (supplementary material)을 보면 사용된 미분식을 볼 수 있다.</p>
 <span class="math display">\[\begin{align}
 \mathrm{d}S_1/\mathrm{d}t &amp;= B + \epsilon S_2 - (\lambda_p+\lambda_w+\mu)S_1\\
@@ -444,6 +486,8 @@ g</code></pre>
 R_0 = \frac{1}{\mu+\delta} \left(\beta_p +\frac{\gamma \beta_w}{\xi}\right) \left(1 +\frac{\delta\theta r}{\mu}\right)
 \end{align}\]</span>
 <div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p, r, w, N, d, m, t, g, x <span class="op">=</span> symbols(<span class="st">'p r w N d m t g x'</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> Matrix([[p, r<span class="op">*</span>p, r<span class="op">*</span>p, w<span class="op">*</span>N], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> Matrix([[d<span class="op">+</span>m, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, d<span class="op">+</span>m, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="op">-</span>d<span class="op">*</span>t, <span class="op">-</span>d<span class="op">*</span>t, m, <span class="dv">0</span>], [<span class="op">-</span>g, <span class="op">-</span>r<span class="op">*</span>g, <span class="op">-</span>r<span class="op">*</span>g, x]])</span>
@@ -451,19 +495,26 @@ R_0 = \frac{1}{\mu+\delta} \left(\beta_p +\frac{\gamma \beta_w}{\xi}\right) \lef
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>eigval <span class="op">=</span> M.eigenvals(simplify<span class="op">=</span>true)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>init_printing(use_unicode<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>eigval </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>⎧      (N⋅g⋅w + p⋅x)⋅(d⋅r⋅t + m)   ⎫
 ⎨0: 3, ─────────────────────────: 1⎬
 ⎩             m⋅x⋅(d + m)          ⎭</code></pre>
 </div>
+<details open="" class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lst <span class="op">=</span> <span class="bu">list</span>(eigval.keys())</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>R0_eig <span class="op">=</span> lst[<span class="dv">1</span>]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>R0 <span class="op">=</span> (<span class="dv">1</span><span class="op">/</span>(d<span class="op">+</span>m))<span class="op">*</span>(p<span class="op">+</span>N<span class="op">*</span>g<span class="op">*</span>w<span class="op">/</span>x)<span class="op">*</span>(<span class="dv">1</span><span class="op">+</span>(d<span class="op">*</span>t<span class="op">*</span>r)<span class="op">/</span>m) <span class="co"># R0 from the Pitzer (2014)</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>simplify(R0<span class="op">-</span>R0_eig) <span class="co"># 0 for the same expression (symbolic assessment)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>0</code></pre>
 </div>
+<details open="" class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R0.equals(R0_eig) <span class="co"># True for the same expression (numerical assessment)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>True</code></pre>
 </div>
@@ -471,8 +522,20 @@ R_0 = \frac{1}{\mu+\delta} \left(\beta_p +\frac{\gamma \beta_w}{\xi}\right) \lef
 <p>부록에 보면 기초 재감염지수에 이르는 상세한 과정이 나와있는데 <span class="math inline">\(V_{3,3}\)</span> 에 오류가 있음을 알아냈다. <span class="math inline">\(\delta +\mu\)</span> 가 <span class="math inline">\(\mu\)</span> 로 바뀌어야 한다. 이유는 위 미분식에서 <span class="math inline">\(C\)</span> 식을 보면 알 수 있는데 이는 만성 감염자를 나타내고 따라서 회복을 의미하는 <span class="math inline">\(\delta\)</span> 가 없어야 한다. 이는 기록하는 과정에서의 오류인 듯 하고 결과로 얻어진 <span class="math inline">\(R_0\)</span> 는 우리가 계산한 결과와 동일하다. 다만, 계산 결과를 위 식에서와 같이 의미있는 구획으로 나누어서 표현하려면 SymPy 결과를 직접 수정하여야 한다.</p>
 
 
+</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script src="../../../html/site.js" defer=""></script>
+<aside class="post-footer" aria-labelledby="post-footer-title">
+  <p class="post-footer-eyebrow">Keep the conversation going</p>
+  <h2 id="post-footer-title">What would you model differently?</h2>
+  <p>Questions, corrections, and ideas for collaboration are welcome. Tell me what you are working on and where this connects.</p>
+  <nav class="post-footer-links" aria-label="After reading">
+    <a href="mailto:kimfinale@gmail.com?subject=About%20your%20modeling%20notes" data-post-contact="">Email me <span aria-hidden="true">↗</span></a>
+    <a href="../../../blog/">Explore more notes <span aria-hidden="true">→</span></a>
+    <a href="../../../research/">Publications <span aria-hidden="true">→</span></a>
+  </nav>
+</aside>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -556,6 +619,57 @@ R_0 = \frac{1}{\mu+\delta} \left(\beta_p +\frac{\gamma \beta_w}{\xi}\right) \lef
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -889,6 +1003,35 @@ R_0 = \frac{1}{\mu+\delta} \left(\beta_p +\frac{\gamma \beta_w}{\xi}\right) \lef
 <script src="https://utteranc.es/client.js" repo="kimfinale/myblog" issue-term="pathname" theme="github-light" crossorigin="anonymous" async="">
 </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jong-Hoon Kim · Disease modeling for public health</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:kimfinale@gmail.com">
+<p>Email</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/kimfinale">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.xml">
+<p>RSS</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

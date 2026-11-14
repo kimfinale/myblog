@@ -10,6 +10,9 @@ editor_options:
   chunk_output_type: console
 ---
 
+## 기초감염재생산지수와 SIR 모형
+
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(warning=FALSE, message=FALSE, echo=TRUE) 
 ```
@@ -29,6 +32,8 @@ $\beta$ 는 한 명의 감염자가 타인을 접촉할 때 상대방을 감염�
 ```
 위의 정의에서 사용되었던 개념을 적용한다면 $\mathcal{R}_0 = \beta/\gamma$ 라고 할 수 있다. 이는 $\mathcal{R}_0$가 감염병이 집단 내에서 유행을 일으킬 수 있는 역치조건임을 이용해도 동일한 결론에 이를 수 있다. (i.e., $\mathrm{d}I/\mathrm{d}t>0$)
 
+## 차세대 행렬과 SymPy 구현
+
 위와는 달리 Diekmann *et al.* [@diekmann1990] 에 의해서 도입된 next generation 방법으로 좀 더 다양한 상황 하에서 $\mathcal{R}_0$를 구할 수 있다. 이 방법에서는 $\mathcal{R}_0$가 next generation operator의 spectral radius 가 된다. 위 논문 보다는 van den Driessche and Watmough [@vandendriessche2002] 가 좀 더 이해하기 쉬운 것 같아 이 방법을 기준으로 살펴보겠다. 그리고 그 계산을 python의 SymPy 라이브러리를 이용해서 구현을 해보겠다. 먼저 간단한 우선 ( SEIR ) 모형의 경우부터 살펴보자.
 
 Next generation operator $G$ 은 전파를 통해서 생산되는 새로운 감염이 발생하는 속도를 나타내는 행렬 $F$와 감염이 다른 상태로 변화되는 속도 (V)로 구성되며 다음과 같은 관계를 갖는다. $G=FV^{-1}$. 그리고 $R_0$는 $G$의 [spectral radius](https://en.wikipedia.org/wiki/Spectral_radius)가 된다. 아래 파이썬 구현에서는 $\beta, \gamma$ 를 b, g로 나타내었다.
@@ -44,6 +49,8 @@ init_printing(use_unicode=True)
 lst = list(eigval.keys())
 lst[1]
 ```
+
+## 직접·간접 전파 모형에 적용
 
 위에서 언급한 SEIR 모형의 경우는 너무 간단하니 그 보다 조금 더 복잡한 그 예로 다음 연구를 살펴보자. [Pitzer *et al*.](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0002642)의 연구인데 사용된 감염병 모형은 사람 간 직접 전파와 물을 통한 간접 전파 두 가지의 전파 메케니즘을 구현 하였고 ($\lambda_p$ 와 $\lambda_w$) 최초 감염 $S_1 \rightarrow I_1$ 과 중복 감염$R \rightarrow S_2 \rightarrow I_2$ 을 다르게 취급하였다. 부록 (supplementary material)을 보면 사용된 미분식을 볼 수 있다.
 
